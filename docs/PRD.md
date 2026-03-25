@@ -1,4 +1,4 @@
-# AI 唱歌修音产品 PRD v0.3（整合版）
+# AI 唱歌修音产品 PRD v0.4（整合版）
 
 ## 1. 文档说明
 
@@ -12,9 +12,11 @@
 
 说明：
 
-- 本文件是后续对齐产品、设计、研发的主文档
+- 本文件是后续对齐产品、设计、研发的主文档，但只维护产品目标、范围、页面结构、体验原则和验收口径
 - AI 设计工具专用输入稿已拆到 `docs/PRD_AI_Design_Prompt.md`
 - 研发对接版文档已拆到 `docs/PRD_RnD.md`
+- 提测与发布检查清单已拆到 `docs/PRD_Release_Checklist.md`
+- 埋点字段与看板口径说明已拆到 `docs/PRD_Tracking_Dashboard.md`
 - 旧版分叉草稿已删除，不再保留多份并行版本
 
 ---
@@ -43,16 +45,16 @@
 当前文档还没有进入“研发对接冻结版”阶段，主要还缺：
 
 1. 接口字段冻结版评审并转正式冻结
-2. 提测与发布检查清单补齐
-3. 状态机和异常回退规则进一步细化
-4. 研发排期、负责人、里程碑锁定
-5. 设计系统级别的组件规范统一
+2. 状态机和异常回退规则进一步细化
+3. 研发排期、负责人、里程碑锁定
+4. 设计系统级别的组件规范统一
+5. 发布门槛和埋点看板在执行层真正跑通
 
 ### 2.3 结论
 
 一句话判断：
 
-**现在最适合进入的下一步，不是继续扩写主 PRD，而是按 `docs/PRD_RnD.md`、`docs/PRD_API_Freeze.md`、`docs/PRD_Test_Integration.md`、`docs/PRD_Billing_Membership.md` 开始联调评审，或者并行推进高保真设计稿。**
+**现在最适合进入的下一步，不是继续扩写主 PRD，而是把 `docs/PRD_RnD.md`、`docs/PRD_API_Freeze.md`、`docs/PRD_Test_Integration.md`、`docs/PRD_Billing_Membership.md`、`docs/PRD_Release_Checklist.md`、`docs/PRD_Tracking_Dashboard.md` 收敛成一套可排期、可联调、可验收的执行包。**
 
 ---
 
@@ -749,7 +751,7 @@ AI 处理：
 ### 15.2 推荐优先级
 
 如果你现在的目标是尽快看产品形态，建议先走方向 A。  
-如果你现在的目标是开始排期和开发，建议先走方向 B，并优先评审 `docs/PRD_RnD.md`、`docs/PRD_API_Freeze.md`、`docs/PRD_Test_Integration.md`、`docs/PRD_Billing_Membership.md`。
+如果你现在的目标是开始排期和开发，建议先走方向 B，并优先评审 `docs/PRD_RnD.md`、`docs/PRD_API_Freeze.md`、`docs/PRD_Test_Integration.md`、`docs/PRD_Billing_Membership.md`、`docs/PRD_Release_Checklist.md`、`docs/PRD_Tracking_Dashboard.md`。
 
 ---
 
@@ -760,4 +762,6 @@ AI 处理：
 - 接口字段冻结版：`docs/PRD_API_Freeze.md`
 - 测试用例与联调清单：`docs/PRD_Test_Integration.md`
 - 支付与会员边界补充说明：`docs/PRD_Billing_Membership.md`
+- 提测与发布检查清单：`docs/PRD_Release_Checklist.md`
+- 埋点字段与看板口径说明：`docs/PRD_Tracking_Dashboard.md`
 - 后续主需求只维护本文件，不再恢复多版本并行 PRD

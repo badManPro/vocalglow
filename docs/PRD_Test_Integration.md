@@ -18,6 +18,8 @@
 - 研发对接版：`docs/PRD_RnD.md`
 - 接口字段冻结版：`docs/PRD_API_Freeze.md`
 - 支付与会员边界补充说明：`docs/PRD_Billing_Membership.md`
+- 提测与发布检查清单：`docs/PRD_Release_Checklist.md`
+- 埋点字段与看板口径说明：`docs/PRD_Tracking_Dashboard.md`
 
 ---
 
@@ -507,8 +509,6 @@
 
 ## 16. 下一步建议
 
-本文补齐后，执行层还剩一个高优先文档：
+当前执行层文档已形成闭环。
 
-1. 《提测与发布检查清单》
-
-如果当前准备进入提测，建议先按本文执行一轮完整联调，并结合 `docs/PRD_Billing_Membership.md` 核对权益边界，再决定是否补更多说明文档。
+如果当前准备进入提测，建议按本文执行一轮完整联调，并同步使用 `docs/PRD_Billing_Membership.md` 核对权益边界、使用 `docs/PRD_Release_Checklist.md` 做发布门槛检查、使用 `docs/PRD_Tracking_Dashboard.md` 核对漏斗与异常事件。
