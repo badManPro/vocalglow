@@ -48,7 +48,13 @@ SingPolish 聚焦“唱后修音”场景，目标不是做复杂的专业 DAW�
 
 - `singpolish`：项目主仓库 / 产品主入口
 
-随着项目推进，代码会按职责逐步拆分为以下仓库：
+当前默认策略：
+
+- MVP 阶段先采用单仓多项目结构
+- 先稳定 `App + API + AI` 的边界，再决定是否物理拆仓
+- `admin` 和 `web` 可以独立部署，但不作为首发阻塞项
+
+工程项目边界：
 
 - `singpolish-app`：移动端应用（iOS / Android）
 - `singpolish-api`：后端 API 服务
@@ -111,6 +117,28 @@ AI 音频处理服务，负责：
 - 定价页
 - 帮助中心
 - 品牌展示
+
+---
+
+## 当前执行入口
+
+如果现在进入排期和开发，直接从下面几份文档开始：
+
+- `docs/PRD.md`：产品目标、范围、页面和体验原则
+- `docs/PRD_RnD.md`：交付项目、工程项目、里程碑和发布门槛
+- `docs/PRD_API_Freeze.md`：接口、字段、状态、错误码和状态流转
+- `docs/PRD_Test_Integration.md`：联调顺序、测试样本和回归执行
+- `docs/PRD_Billing_Membership.md`：会员、额度、购买和回跳规则
+- `docs/PRD_Release_Checklist.md`：提测和上线前门槛
+- `docs/PRD_Tracking_Dashboard.md`：埋点、漏斗和看板口径
+
+执行辅助文档：
+
+- `docs/Freeze_Review_Tech_2026-03-31.md`：技术默认值冻结评审
+- `docs/Freeze_Review_Billing_2026-04-17.md`：支付关键项冻结评审
+- `docs/PJT-01_Backlog.md`：PJT-01 可直接分派的 backlog
+- `docs/Integration_Daily_Report_Template.md`：联调日报模板
+- `docs/Execution_Priority_Rules.md`：资源不足时的统一取舍规则
 
 ---
 
@@ -188,25 +216,44 @@ SingPolish 的第一阶段目标是验证这件事：
 
 ---
 
-## 目录规划（主仓库阶段）
+## 当前目录结构
 
-在项目尚未完全拆仓前，推荐先按 monorepo 思路组织：
+当前仓库已经按 monorepo 思路起好了初始骨架：
 
 ```bash
 singpolish/
 ├── README.md
 ├── docs/
-│   ├── prd/
-│   ├── design/
-│   └── tech/
+│   ├── PRD.md
+│   ├── PRD_RnD.md
+│   ├── PRD_API_Freeze.md
+│   ├── PRD_Test_Integration.md
+│   ├── PRD_Billing_Membership.md
+│   ├── PRD_Release_Checklist.md
+│   ├── PRD_Tracking_Dashboard.md
+│   ├── Freeze_Review_Tech_2026-03-31.md
+│   ├── Freeze_Review_Billing_2026-04-17.md
+│   └── PJT-01_Backlog.md
 ├── apps/
-│   ├── mobile/
+│   ├── mobile-app/
 │   ├── admin/
 │   └── web/
 ├── services/
-│   ├── api/
-│   └── ai/
+│   ├── api-gateway/
+│   ├── project-service/
+│   ├── asset-service/
+│   ├── processing-service/
+│   ├── export-service/
+│   └── user-billing-service/
+├── engines/
+│   └── audio-engine/
 ├── packages/
-│   ├── shared/
-│   └── ui/
+│   ├── shared-schema/
+│   └── shared-events/
 └── scripts/
+```
+
+说明：
+
+- 当前目录里只有执行入口和骨架 README，还没有正式业务代码
+- 下一步建议先从 `docs/PJT-01_Backlog.md` 拆任务，再往 `apps/`、`services/`、`engines/`、`packages/` 填代码
